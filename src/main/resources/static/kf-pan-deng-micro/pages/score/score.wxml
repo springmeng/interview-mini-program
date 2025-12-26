@@ -1,0 +1,64 @@
+<!--index.wxml-->
+<view class="page">
+    <view class="container-paper-out">
+        <view class="container-paper">
+            <!--    大神信息-->
+            <view class="container-row container-my-info">
+                <image class="avatarUrl" src="{{user.avatar}}"></image>
+                <view class="container-column ml-10">
+                    <text class="nickName">{{user.userName}}大神，您好</text>
+                    <view class="font-12 font-weight-bold">
+                        <text class="">此次测试共有题目：</text>
+                        <text class="examCount">{{obj.count}} 道</text>
+                    </view>
+                    <view class="font-12 font-weight-bold">
+                        <text class="">您用时：</text>
+                        <text class="timeConsumed">{{obj.ztTime==null?"00:00:00":obj.ztTime}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="scoreInfo"> 
+                <view class="score">{{obj.totalScore==null?0:obj.totalScore}}分</view>
+                <view class="scoreLabel">最终成绩</view>
+            </view>
+        </view>
+    </view>
+    <view class="container-paper-out">
+        <view class="container-paper">
+           <view class="ztqk">作答情况：</view>
+           <view class="infos">
+              <view>
+                <view class="countFont">{{obj.count}}</view>
+                <view class="infoLabel">共计</view>
+              </view>
+              <view>
+                <view class="countFont rightColor">{{obj.rightCount==null?0:obj.rightCount}}</view>
+                <view class="infoLabel">答对</view>
+              </view>
+              <view>
+                <view class="countFont errorColor">{{obj.errorCount==null?0:obj.errorCount}}</view>
+                <view class="infoLabel">答错</view>
+              </view>
+              <view>
+                <view class="countFont infoLabel">{{obj.count - obj.rightCount- obj.errorCount}}</view>
+                <view class="infoLabel">未答</view>
+              </view>
+              <view bindtap="clickViewSj">
+                <image src="/images/lieb.png" style="width: 20px;height: 18px;"></image>
+                <view class="sjLable">查看</view>
+              </view>
+           </view>
+        </view>
+    </view>
+
+    <view class="container-paper-out">
+      <button class="contion" bindtap="clickContion" wx:if="{{obj.flag !=2}}">继续答题</button>
+      <button class="refresh" bindtap="clickRefresh">重新挑战</button>
+      <button class="fx"  open-type="share">分享战绩</button>
+    </view>
+
+    <!-- <view>
+      <ad unit-id="adunit-b4c4ffba1c8983c7"></ad>
+    </view> -->
+
+</view>

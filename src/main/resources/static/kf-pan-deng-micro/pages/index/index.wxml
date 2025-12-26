@@ -1,0 +1,173 @@
+<!--index.wxml-->
+<view class="container-column">
+    <!-- 欢迎区域 -->
+   <view class="welcome-section">
+        <view class="welcome-header">
+            <image class="trophy-icon" src="../../images/jiangbei.png"></image>
+            <view class="welcome-text">
+                <text class="welcome-title">欢迎大神刷题</text>
+                <text class="welcome-subtitle">祝你早拿offer！</text>
+            </view>
+            <view class="search-content">
+              <image class="icon-search" src="../../images/搜索.png" catchtap="showQuestionSearchPage"></image> 
+              <view class="search-text">搜索</view>
+            </view> 
+        </view>
+    </view> 
+           
+    <!-- <view class="welcome-section">
+        <view class="welcome-header">
+            <view class="welcome-text">
+                <view class="welcome-title">欢迎大神刷题</view>
+                <view class="welcome-subtitle">祝你早拿offer！</view>
+            </view>
+            <image class="icon-search" src="../../images/icon_search.png" catchtap="showQuestionSearchPage"></image>  
+        </view>
+    </view> -->
+
+    <!-- <view class="welcome-search">
+      <image class="welcome-search-icon" src="../../images/icon_search.png" catchtap="showQuestionSearchPage"></image>
+      <input disabled type="text" placeholder="搜索面试题" bindtap="showQuestionSearchPage" />
+    </view> -->
+
+    <!-- 轮播图区域 -->
+    <view class="banner-section">
+        <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}">
+            <block wx:for="{{bannerList}}" wx:key="index">
+                <swiper-item>
+                    <view class="banner-item" catchtap="onBannerTap" data-url="{{item.url}}">
+                        <image class="banner-image" src="{{item.image}}" mode="aspectFill"></image>
+                        <view class="banner-content">
+                            <text class="banner-title">{{item.title}}</text>
+                            <text class="banner-desc">{{item.desc}}</text>
+                        </view>
+                    </view>
+                </swiper-item>
+            </block>
+        </swiper>
+    </view>
+
+    <!-- 功能模块区域 -->
+    <view class="container-column container-panel-out">
+        <view class="container-column container-panel">
+            <view class="section-title">
+                <text class="title-text">学习模块</text>
+            </view>
+            <view class="container-row container-moduleList">
+                <block wx:for='{{moduleList}}' wx:key="key">
+                    <view class="container-column item" style="width:{{(screenWidth-80)/4}}px;"
+                          catchtap="showModuleDetailPage" data-index="{{index}}">
+                        <image class="icon"
+                               style="width:{{(screenWidth-120)/4-20}}px;height:{{(screenWidth-120)/4-20}}px;"
+                               src="{{item.iconUrl}}"></image>
+                        <text class="title text-lines1">{{item.title}}</text>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </view>
+
+    <!-- 刷题挑战入口 -->
+     <view class="challenge-section">
+        <view class="challenge-card" catchtap="goToChallenge">
+            <view class="challenge-icon">
+                <image src="../../images/tiaozhan.png" class="challenge-img"></image>
+            </view>
+            <view class="challenge-content">
+                <text class="challenge-title">刷题挑战</text>
+                <text class="challenge-desc">测试你的编程水平，挑战更高分数</text>
+            </view>
+            <view class="challenge-arrow">
+                <image src="../../images/arrow_right.png" class="arrow-icon"></image>
+            </view>
+        </view>
+    </view> 
+
+    <!-- <view class="challenge-section">
+        <view class="challenge-card" catchtap="goToChallenge">
+            开始刷题挑战
+        </view>
+    </view>   -->
+    
+    <!-- <view class="container-column container-panel-out">
+        <view class="container-column container-panel"  style="height: 800rpx; overflow: auto;">
+            <view class="section-title">
+                <text class="title-text">最新资讯</text>
+            </view>
+            <view class="container-row container-moduleList" >
+              <view class="list-container" >
+                <view 
+                  class="list-item" 
+                  wx:for="{{dataList}}" 
+                  wx:key="id"
+                  data-id="{{item.id}}"
+                  bindtap="onItemTap"
+                >
+                <view class="item-content">
+                  <view class="item-header">
+                    <text class="item-title">{{item.title}}</text>
+                    
+                  </view>
+                  <view class="item-summary">
+                  </view>
+                  <view class="item-footer">
+                    <text class="item-time">发布时间：{{item.createTime}}</text>
+                  </view>
+                </view>
+                </view>
+                
+                <view class="load-more" wx:if="{{dataList.length > 0}}">
+                  <view wx:if="{{loading}}" class="loading">
+                    <text>加载中...</text>
+                  </view>
+                  <view wx:elif="{{!hasMore}}" class="no-more">
+                    <text>没有更多数据了</text>
+                  </view>
+                  <view wx:else class="has-more">
+                    <text>上拉加载更多</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+        </view>
+    </view> -->
+
+    <view class="container-column container-panel-out">
+        <view class="container-column container-panel"  style="height: 345rpx;   " >
+            <view class="section-title">
+                <text class="title-text">最新资讯</text>
+            </view>
+            <view class="container-row container-moduleList" >
+              <view class="list-container" >
+                <view 
+                  class="list-item" 
+                  wx:for="{{dataList}}" 
+                  wx:key="id"
+                  data-id="{{item.id}}"
+                  bindtap="onItemTap"
+                >
+                <view class="item-content">
+                  <view class="item-header-new">
+                    <text class="item-title">{{item.title}}</text>
+                  </view>
+                  <image class="arrow-right" style="width: 10px;height: 10px;position:absolute;top:50%;right: 10px;transform: translateY(-50%);" src="../../images/arrow_right.png"></image>
+                </view>
+                </view>
+                
+                <view class="load-more" wx:if="{{dataList.length > 0}}">
+                  <view wx:if="{{loading}}" class="loading">
+                    <text>加载中...</text>
+                  </view>
+                  <view wx:elif="{{!hasMore}}" class="no-more">
+                    <text>没有更多数据了</text>
+                  </view>
+                  <view wx:else class="has-more">
+                    <text>上拉加载更多</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+        </view>
+    </view> 
+
+</view>

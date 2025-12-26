@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.UserInterviewChallengedMapper">
+
+    <resultMap type="UserInterviewChallenged" id="UserInterviewChallengedResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="userId"    />
+        <result property="interviewId"    column="interviewId"    />
+    </resultMap>
+
+    <sql id="selectUserInterviewChallengedVo">
+        select id, userId,userName,interviewId from user_interview_challenged
+    </sql>
+
+    <select id="selectUserInterviewChallengedList" parameterType="UserInterviewChallenged" resultMap="UserInterviewChallengedResult">
+        <include refid="selectUserInterviewChallengedVo"/>
+        <where>
+            <if test="userId!= null  and userId != ''"> and userId = #{userId} </if>
+        </where>
+    </select>
+
+    <select id="selectUserInterviewChallengedById" parameterType="Long" resultMap="UserInterviewChallengedResult">
+        <include refid="selectUserInterviewChallengedVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertUserInterviewChallenged" parameterType="UserInterviewChallenged" useGeneratedKeys="true" keyProperty="id">
+        insert into user_interview_challenged
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null and userId != ''">userId,</if>
+            <if test="userName != null and userName != ''">userName,</if>
+            <if test="interviewId != null">interviewId,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="interviewId != null">#{interviewId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUserInterviewChallenged" parameterType="UserInterviewChallenged">
+        update user_interview_challenged
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null and userId != ''">userId = #{userId},</if>
+            <if test="userName != null and userName != ''">userName = #{userName},</if>
+            <if test="interviewId != null">interviewId = #{interviewId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUserInterviewChallengedById" parameterType="Long">
+        delete from user_interview_challenged where id = #{id}
+    </delete>
+
+    <delete id="deleteUserInterviewChallengedByIds" parameterType="String">
+        delete from user_interview_challenged where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

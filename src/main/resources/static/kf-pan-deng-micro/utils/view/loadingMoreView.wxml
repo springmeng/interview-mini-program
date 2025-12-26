@@ -1,0 +1,16 @@
+<view class="container-bottom-loadingstate container-row justify-center align-center">
+  <block wx:if='{{predictHasMoreData}}'>
+    <view class="container-row align-center justify-center circle-line">
+      <text></text>
+      <text></text>
+      <text></text>
+      <text></text>
+      <text></text>
+      <text></text>
+      <text></text>
+      <text></text>
+    </view>
+    <text>加载中...</text>
+  </block>
+  <text wx:else class="nomoreData">暂无更多数据</text>
+</view>

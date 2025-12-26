@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>面试小程序后台管理系统</title>
+    <meta name="description" content="面试小程序后台管理框架">
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
+    <link href="../static/css/login.min.css" th:href="@{/css/login.min.css}" rel="stylesheet"/>
+    <link href="../static/ruoyi/css/ry-ui.css" th:href="@{/ruoyi/css/ry-ui.css?v=4.7.3}" rel="stylesheet"/>
+    <!-- 360浏览器急速模式 -->
+    <meta name="renderer" content="webkit">
+    <!-- 避免IE使用兼容模式 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="../static/favicon.ico" th:href="@{favicon.ico}"/>
+    <style type="text/css">
+        label.error { position:inherit; }
+        
+        /* 自定义登录页面样式 */
+        body.signin {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background:  url('/loginImg/login-background.jpg') no-repeat center fixed;
+            background-color: #667eea;
+        }
+        
+        .signinpanel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 1000px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .signin-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .signin-info h4 {
+            color: #4a5568;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-form-container {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-form-container h4 {
+            color: #2d3748;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .login-form-container p {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            height: 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0 20px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: rgba(255, 255, 255, 1);
+        }
+        
+        .btn-success {
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+        
+        .checkbox-custom {
+            margin: 20px 0;
+        }
+        
+        .checkbox-custom label {
+            color: #4a5568;
+            font-size: 14px;
+        }
+        
+        .imgcode {
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .imgcode:hover {
+            border-color: #667eea;
+        }
+        
+        .signup-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: #718096;
+            font-size: 12px;
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            color: #4a5568;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li i {
+            color: #667eea;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .signinpanel {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .login-form-container {
+                padding: 30px 20px;
+            }
+            
+            .signin-info h4 {
+                font-size: 22px;
+            }
+        }
+    </style>
+    <script>
+        if(window.top!==window.self){alert('未登录或登录超时。请重新登录');window.top.location=window.location};
+    </script>
+</head>
+<body class="signin">
+    <div class="signinpanel">
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="signin-info">
+                    <div class="feature-icon">
+                        <i class="fa fa-graduation-cap"></i>
+                    </div>
+                    <h4>欢迎使用面试小程序后台管理系统</h4>
+                    <p style="color: #718096; font-size: 16px; line-height: 1.6;">
+                        专业的面试题库管理平台，助力求职者提升面试技能
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fa fa-check-circle"></i> 丰富的面试题库资源</li>
+                        <li><i class="fa fa-check-circle"></i> 智能分类与标签管理</li>
+                        <li><i class="fa fa-check-circle"></i> 实时数据统计分析</li>
+                        <li><i class="fa fa-check-circle"></i> 用户学习路径追踪</li>
+                        <li><i class="fa fa-check-circle"></i> 多维度内容管理</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-5">
+                <div class="login-form-container">
+                    <form id="signupForm" autocomplete="off">
+                        <h4>系统登录</h4>
+                        <p>欢迎回来，请输入您的登录信息</p>
+                        <input type="text" name="username" class="form-control uname" placeholder="请输入用户名" value="" />
+                        <input type="password" name="password" class="form-control pword" placeholder="请输入密码" value="" />
+                        <div class="row m-t" th:if="${captchaEnabled==true}">
+                            <div class="col-xs-6">
+                                <input type="text" name="validateCode" class="form-control code" placeholder="验证码" maxlength="5" />
+                            </div>
+                            <div class="col-xs-6" style="display: flex; align-items: center; justify-content: center;">
+                                <a href="javascript:void(0);" title="点击更换验证码">
+                                    <img th:src="@{/captcha/captchaImage(type=${captchaType})}" class="imgcode" width="100%" style="max-height: 50px;"/>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="checkbox-custom" th:if="${isRemembered}" th:classappend="${captchaEnabled==false} ? 'm-t'">
+                            <input type="checkbox" id="rememberme" name="rememberme"> 
+                            <label for="rememberme">记住登录状态</label>
+                        </div>
+                        <button class="btn btn-success btn-block" id="btnSubmit" data-loading="正在验证登录，请稍候...">
+                            <i class="fa fa-sign-in" style="margin-right: 8px;"></i>立即登录
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="signup-footer">
+            <div style="text-align: center;">
+                Copyright © 2022-2025 面试小程序后台管理系统 All Rights Reserved
+            </div>
+        </div>
+    </div>
+<script th:inline="javascript"> var ctx = [[@{/}]]; var captchaType = [[${captchaType}]]; </script>
+<!--[if lte IE 8]><script>window.location.href=ctx+'html/ie.html';</script><![endif]-->
+<!-- 全局js -->
+<script src="../static/js/jquery.min.js" th:src="@{/js/jquery.min.js}"></script>
+<script src="../static/ajax/libs/validate/jquery.validate.min.js" th:src="@{/ajax/libs/validate/jquery.validate.min.js}"></script>
+<script src="../static/ajax/libs/layer/layer.min.js" th:src="@{/ajax/libs/layer/layer.min.js}"></script>
+<script src="../static/ajax/libs/blockUI/jquery.blockUI.js" th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>
+<script src="../static/ruoyi/js/ry-ui.js" th:src="@{/ruoyi/js/ry-ui.js?v=4.7.3}"></script>
+<script src="../static/ruoyi/login.js" th:src="@{/ruoyi/login.js}"></script>
+</body>
+</html>

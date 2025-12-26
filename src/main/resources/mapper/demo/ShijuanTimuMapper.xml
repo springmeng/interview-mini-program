@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.ShijuanTimuMapper">
+
+    <resultMap type="ShijuanTimu" id="ShijuanTimuResult">
+        <result property="id"    column="id"    />
+        <result property="shijuanId"    column="shijuanId"    />
+        <result property="timuId"    column="timuId"    />
+        <result property="dtA"    column="dtA"    />
+        <result property="dtB"    column="dtB"    />
+        <result property="dtC"    column="dtC"    />
+        <result property="dtD"    column="dtD"    />
+        <result property="isRight"    column="isRight"    />
+        <result property="timuScore"    column="timuScore"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectShijuanTimuVo">
+        select id, shijuanId, timuId, dtA, dtB, dtC, dtD, isRight, timuScore, create_by, create_time, update_by, update_time, remark from b_shijuan_timu
+    </sql>
+
+    <select id="selectShijuanTimuList" parameterType="ShijuanTimu" resultMap="ShijuanTimuResult">
+        <include refid="selectShijuanTimuVo"/>
+        <where>
+            <if test="createBy != null "> and create_by = #{createBy}</if>
+            <if test="shijuanId != null "> and shijuanId = #{shijuanId}</if>
+            <if test="timuId != null  and timuId != ''"> and timuId = #{timuId}</if>
+            <if test="isRight != null  and isRight != ''"> and isRight = #{isRight}</if>
+        </where>
+    </select>
+
+
+    <select id="selectSjTmList" parameterType="com.example.demo.domain.Timus" resultType="com.example.demo.domain.Timus">
+        SELECT t.id, t0.name, t0.languageType, t0.difficultType, t0.tmType, t0.answerA,t0.answerB,t0.answerC,t0.answerD,
+        t0.optionA, t0.optionB, t0.optionC, t0.optionD,t.dtA,t.dtB,t.dtC,t.dtD, t0.analysis, t.isRight, t.timuScore, t.create_by
+        from b_shijuan_timu as t
+        LEFT JOIN b_timus t0 on t.timuId=t0.id
+        <where>
+            <if test="searchValue != null "> and t.shijuanId = #{searchValue}</if>
+            <if test="id != null  and id != ''"> and t0.id = #{id}</if>
+            <if test="isRight != null  and isRight != ''"> and t.isRight = #{isRight}</if>
+            <if test="createBy != null  and createBy != ''"> and t.create_by = #{createBy}</if>
+        </where>
+    </select>
+
+    <select id="selectShijuanTimuById" parameterType="Long" resultMap="ShijuanTimuResult">
+        <include refid="selectShijuanTimuVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertShijuanTimu" parameterType="ShijuanTimu">
+        insert into b_shijuan_timu
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="shijuanId != null">shijuanId,</if>
+            <if test="timuId != null">timuId,</if>
+            <if test="dtA != null">dtA,</if>
+            <if test="dtB != null">dtB,</if>
+            <if test="dtC != null">dtC,</if>
+            <if test="dtD != null">dtD,</if>
+            <if test="isRight != null">isRight,</if>
+            <if test="timuScore != null">timuScore,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="shijuanId != null">#{shijuanId},</if>
+            <if test="timuId != null">#{timuId},</if>
+            <if test="dtA != null">#{dtA},</if>
+            <if test="dtB != null">#{dtB},</if>
+            <if test="dtC != null">#{dtC},</if>
+            <if test="dtD != null">#{dtD},</if>
+            <if test="isRight != null">#{isRight},</if>
+            <if test="timuScore != null">#{timuScore},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateShijuanTimu" parameterType="ShijuanTimu">
+        update b_shijuan_timu
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="shijuanId != null">shijuanId = #{shijuanId},</if>
+            <if test="timuId != null">timuId = #{timuId},</if>
+            <if test="dtA != null">dtA = #{dtA},</if>
+            <if test="dtB != null">dtB = #{dtB},</if>
+            <if test="dtC != null">dtC = #{dtC},</if>
+            <if test="dtD != null">dtD = #{dtD},</if>
+            <if test="isRight != null">isRight = #{isRight},</if>
+            <if test="timuScore != null">timuScore = #{timuScore},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteShijuanTimuById" parameterType="Long">
+        delete from b_shijuan_timu where id = #{id}
+    </delete>
+
+    <delete id="deleteShijuanTimuByIds" parameterType="String">
+        delete from b_shijuan_timu where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

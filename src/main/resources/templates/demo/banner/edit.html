@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:include="include :: header('修改轮播图管理')" />
+    <th:block th:include="include :: ztree-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-banner-edit" th:object="${bBanner}">
+            <input name="id" th:field="*{id}" type="hidden">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">轮播图标题：</label>
+                <div class="col-sm-8">
+                    <input name="title" th:field="*{title}" class="form-control" type="text" maxlength="200" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">轮播图描述：</label>
+                <div class="col-sm-8">
+                    <textarea name="description" th:field="*{description}" class="form-control" maxlength="500" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">图片URL：</label>
+                <div class="col-sm-8">
+                    <input name="imageUrl" th:field="*{imageUrl}" class="form-control" type="text" maxlength="500" required>
+                    <div class="mt10">
+                        <input type="file" id="file" name="file" accept="image/*" />
+                        <div class="mt10 text-muted">支持jpg、jpeg、png、gif格式，文件大小不超过2MB</div>
+                    </div>
+                    <div class="mt10" th:if="*{imageUrl}">
+                        <img th:src="*{imageUrl}" class="img-thumbnail" style="max-width: 200px; max-height: 150px;">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">点击跳转链接：</label>
+                <div class="col-sm-8">
+                    <input name="linkUrl" th:field="*{linkUrl}" class="form-control" type="text" maxlength="500">
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 用户点击轮播图时跳转的链接地址</span>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">排序顺序：</label>
+                <div class="col-sm-8">
+                    <input name="sortOrder" th:field="*{sortOrder}" class="form-control" type="number" min="1" required>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 数字越小越靠前显示</span>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">状态：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" id="status_1" name="status" value="1" th:checked="*{status == '1'}">
+                        <label for="status_1">启用</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="radio" id="status_0" name="status" value="0" th:checked="*{status == '0'}">
+                        <label for="status_0">停用</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">备注：</label>
+                <div class="col-sm-8">
+                    <textarea name="remark" th:field="*{remark}" class="form-control" maxlength="500" rows="3"></textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var ctx = /*[[${#request.getContextPath()}]]*/ "";
+        var prefix = ctx + "demo/banner";
+        $("#form-banner-edit").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($("#form-banner-edit").valid()) {
+                $.operate.save("/demo/banner/edit", $('#form-banner-edit').serialize());
+            }
+        }
+
+        // 文件上传
+        $("#file").on("change", function() {
+            var file = this.files[0];
+            if (file) {
+                var formData = new FormData();
+                formData.append("file", file);
+                
+                $.ajax({
+                    url: "/common/upload",
+                    type: "POST",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(result) {
+                        if (result.code == web_status.SUCCESS) {
+                            let url = result.url;
+                            url = url.replace(/^http:\/\//, "https://")
+                            $("input[name='imageUrl']").val(url);
+                            // 更新预览图
+                            var img = '<img src="' + result.url + '" class="img-thumbnail" style="max-width: 200px; max-height: 150px;">';
+                            $("input[name='imageUrl']").parent().find('.mt10').last().html(img);
+                            $.modal.msgSuccess("上传成功");
+                        } else {
+                            $.modal.alertWarning(result.msg);
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

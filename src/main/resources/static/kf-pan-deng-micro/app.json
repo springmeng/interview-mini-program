@@ -1,0 +1,70 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/splash/splash",
+    "pages/guide/guide",
+    "pages/freeProject/freeProject",
+    "pages/vipProject/vipProject",
+    "pages/my/my",
+    "pages/challenge/challenge",
+    "pages/doExam/doExam",
+    "pages/score/score"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F0F2F5" 
+   
+  },
+  "tabBar": {
+    "color": "#383838",
+    "selectedColor": "#0896FE",
+    "borderStyle": "white",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "selectedIconPath": "images/home-selected.png",
+        "iconPath": "images/home.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/freeProject/freeProject",
+        "selectedIconPath": "images/free-select.png",
+        "iconPath": "images/free.png",
+        "text": "免费项目"
+      },
+      {
+        "pagePath": "pages/vipProject/vipProject",
+        "selectedIconPath": "images/VIP-select.png",
+        "iconPath": "images/VIP.png",
+        "text": "VIP项目"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "selectedIconPath": "images/my-selected.png",
+        "iconPath": "images/my.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 30000,
+    "connectSocket": 10000,
+    "uploadFile": 60000,
+    "downloadFile": 60000
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "需要使用相机拍摄头像"
+    },
+    "scope.album": {
+      "desc": "需要访问相册选择头像"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "需要保存头像到相册"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

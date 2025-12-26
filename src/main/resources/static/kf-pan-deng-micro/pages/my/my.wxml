@@ -1,0 +1,250 @@
+<view class="container-column">
+    <!-- 用户信息区域 -->
+    <view class="user-info-section">
+        <button wx:if="{{!isLogin}}" class='btn-opentype btn-common synchronizeInfo' 
+                bindtap="getUserProfile">
+            <text decode="true">登&nbsp;&nbsp;录</text>
+        </button>
+        <view wx:else class="container-column">
+            <!-- 用户头像和基本信息 -->
+            <view class="user-profile">
+                <view class="avatar-container" data-vip="{{memberLabel === 'VIP会员' || memberLabel === '高级会员' || memberLabel === '尊贵会员' ? 'true' : 'false'}}" bindtap="editUserProfile">
+                    <image class="avatarUrl" src="{{user.avatar || user.wxAvatarUrl || '../../images/default_head.png'}}"></image>
+                    <view class="avatar-edit-hint">
+                        <text>点击编辑</text>
+                    </view>
+                    <!-- VIP会员标签 -->
+                    <view wx:if="{{memberLabel === 'VIP会员' || memberLabel === '高级会员' || memberLabel === '尊贵会员'}}" class="member-badge vip-badge">
+                        <view class="crown-icon">👑</view>
+                        <text class="badge-text">{{memberLabel}}</text>
+                    </view>
+                    <!-- 普通会员标签 -->
+                    <view wx:else class="member-badge normal-badge">
+                        <text class="badge-text">{{memberLabel}}</text>
+                    </view>
+                </view>
+                <view class="user-info">
+                    <text class="nickName">{{user.userName || user.wxNickName || '微信用户'}}</text>
+                    <text wx:if="{{memberLabel === 'VIP会员' || memberLabel === '高级会员' || memberLabel === '尊贵会员'}}" class="user-desc vip-desc">尊享VIP特权，助力职场进阶 ✨</text>
+                    <text wx:else class="user-desc">继续努力，追求更好的自己</text>
+                </view>
+            </view>
+            
+            <!-- 统计数据卡片 -->
+            <!-- <view class="stats-container">
+              <view class="stat-card" bindtap="clickSTJL">
+                  <view class="stat-icon">
+                      <image class="icon" src="../../images/次数.png"></image>
+                  </view>
+                  <view class="stat-content">
+                      <text class="count">{{sjTotal}}</text>
+                      <text class="title">刷题次数</text>
+                  </view>
+              </view>
+              <view class="stat-card" bindtap="clickError">
+                  <view class="stat-icon">
+                      <image class="icon" src="../../images/错题本-错题复习.png"></image>
+                  </view>
+                  <view class="stat-content">
+                      <text class="count">{{errorTotal}}</text>
+                      <text class="title">错题回顾</text>
+                  </view>
+              </view>
+              <view class="stat-card" catchtap="showFavoriteListPage">
+                  <view class="stat-icon">
+                        <image class="icon" src="../../images/favorite.svg"></image>  
+                  </view>
+                  <view class="stat-content">
+                      <text class="count">{{favoriteTotal}}</text>
+                      <text class="title">收藏总数</text>
+                  </view>
+              </view>
+              <view class="stat-card" catchtap="showFavoriteListPage">
+                  <view class="stat-icon">
+                      <image class="icon" src="../../images/信息纠错.png"></image>
+                  </view>
+                  <view class="stat-content">
+                      <text class="count">{{correctivetotal}}</text>
+                      <text class="title">纠错总数</text>
+                  </view>
+              </view>
+          </view> -->
+        </view>
+    </view>
+
+    <view class="stats-container">
+        <view class="stat-card" bindtap="clickSTJL">
+            <view class="stat-icon">
+                <!-- <image class="icon" src="../../images/brush.svg"></image> -->
+                <image class="icon" src="../../images/次数.png"></image>
+            </view>
+            <view class="stat-content">
+                <text class="count">{{sjTotal}}</text>
+                <text class="title">刷题次数</text>
+            </view>
+        </view>
+        <view class="stat-card" bindtap="clickError">
+            <view class="stat-icon">
+                <!-- <image class="icon" src="../../images/error.svg"></image> -->
+                <image class="icon" src="../../images/错题本-错题复习.png"></image>
+            </view>
+            <view class="stat-content">
+                <text class="count">{{errorTotal}}</text>
+                <text class="title">错题回顾</text>
+            </view>
+        </view>
+        <view class="stat-card" catchtap="showFavoriteListPage">
+            <view class="stat-icon" style="width: 98rpx;height: 98rpx;margin-top: -20rpx;">
+                  <!-- <image class="icon" src="../../images/favorite.svg"></image>   -->
+                 <image class="icon-collect"   src="../../images/收藏.png"></image> 
+            </view>
+            <view class="stat-content" style=" margin-top: -12rpx;">
+                <text class="count">{{favoriteTotal}}</text>
+                <text class="title">收藏总数</text>
+            </view>
+        </view>
+        <view class="stat-card" catchtap="showCorrectListPage">
+            <view class="stat-icon">
+                <!-- <image class="icon" src="../../images/correct.svg"></image> -->
+                <image class="icon" src="../../images/信息纠错.png"></image>
+            </view>
+            <view class="stat-content">
+                <text class="count">{{correctivetotal}}</text>
+                <text class="title">纠错总数</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 功能区域 -->
+    <view class="function-section">
+        <!-- 会员升级卡片 -->
+        <view class="feature-card vip-card">
+            <button class='btn-opentype feature-item' bindtap="clickGrade">
+                <view class="feature-content">
+                    <view class="feature-icon vip-icon">
+                        <image class="icon-left" src="../../images/grade.svg"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title">升级会员</text>
+                        <text class="feature-desc">解锁更多高级功能</text>
+                    </view>
+                </view>
+                <image class="arrow-right" src="../../images/arrow_right.svg"></image>
+            </button>
+        </view>
+        
+        <!-- 优惠券功能卡片 -->
+        <view class="feature-card">
+            <view class="feature-item" catchtap="goToCouponPage">
+                <view class="feature-content">
+                    <view class="feature-icon">
+                        <!-- <image class="icon-left" src="../../images/coupon.svg"></image> -->
+                        <image class="icon-left" src="../../images/优惠券.png"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title">优惠券</text>
+                        <text class="feature-desc">领取专属优惠券</text>
+                    </view>
+                </view>
+                <image class="arrow-right" src="../../images/arrow_right.svg"></image>
+            </view>
+        </view>
+        
+        <!-- 服务功能卡片 -->
+        <view class="feature-card">
+            <button class='btn-opentype feature-item'
+                    lang="zh_CN"
+                    open-type="contact">
+                <view class="feature-content">
+                    <view class="feature-icon">
+                        <!-- <image class="icon-left" src="../../images/kefu.svg"></image> -->
+                        <image class="icon-left" src="../../images/客服.png"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title">联系客服</text>
+                    </view>
+                </view>
+                <image class="arrow-right" src="../../images/arrow_right.svg"></image>
+            </button>
+            
+            <view class="feature-item" catchtap="goToMiniappArticleList">
+                <view class="feature-content">
+                    <view class="feature-icon">
+                        <!-- <image class="icon-left" src="../../images/info.svg"></image> -->
+                        <image class="icon-left" src="../../images/咨询.png"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title">小程序相关</text>
+                        <!-- <text class="feature-desc">常见问题、合作联系等</text> -->
+                    </view>
+                </view>
+                <image class="arrow-right" src="../../images/arrow_right.svg"></image>
+            </view>
+            <view class="feature-item" catchtap="goToFeedback">
+                <view class="feature-content">
+                    <view class="feature-icon">
+                        <!-- <image class="icon-left" src="../../images/feedback.svg"></image> -->
+                        <image class="icon-left" src="../../images/意见反馈.png"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title">意见反馈</text>
+                        <!-- <text class="feature-desc">问题建议，我们认真对待</text> -->
+                    </view>
+                </view>
+                <image class="arrow-right" src="../../images/arrow_right.svg"></image>
+            </view>
+        </view>
+
+        <!-- 意见反馈功能卡片 -->
+        <view class="feature-card">
+            
+            
+            <!-- <view class="feature-item" catchtap="goToMyFeedback">
+                <view class="feature-content">
+                    <view class="feature-icon">
+                        <image class="icon-left" src="../../images/my_feedback.svg"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title">我的反馈</text>
+                        <text class="feature-desc">查看反馈记录和回复</text>
+                    </view>
+                </view>
+                <image class="arrow-right" src="../../images/arrow_right.svg"></image>
+            </view> -->
+        </view>
+
+        <!-- 分享功能卡片 -->
+        <view class="feature-card">
+            <button class='btn-opentype feature-item'
+                    open-type="share">
+                <view class="feature-content">
+                    <view class="feature-icon">
+                        <!-- <image class="icon-left"  src="../../images/share.svg"></image> -->
+                        <image class="icon-left"  src="../../images/分享.png"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title">分享小程序</text>
+                        <text class="feature-desc">推荐给更多朋友</text>
+                    </view>
+                </view>
+                <image class="arrow-right" src="../../images/arrow_right.svg"></image>
+            </button>
+        </view>
+
+        <!-- 退出登录功能卡片 -->
+        <view class="feature-card" wx:if="{{isLogin}}">
+            <view class="feature-item logout-item" catchtap="confirmLogout">
+                <view class="feature-content">
+                  <view class="feature-icon">
+                        <!-- <image class="icon-left" src="../../images/logout.svg"></image> -->
+                        <image class="icon-left"  src="../../images/退出.png"></image>
+                    </view>
+                    <view class="feature-text">
+                        <text class="feature-title logout-title">退出登录</text>
+                        <text class="feature-desc">清除本地数据并退出</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

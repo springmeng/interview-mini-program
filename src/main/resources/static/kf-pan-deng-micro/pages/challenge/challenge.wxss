@@ -1,0 +1,119 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+  background: linear-gradient(135deg, #6B9AFF 0%, #5A8FFF 100%);
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.trophy-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 16rpx;
+  margin-left: 16rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.section {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  margin-bottom: 20rpx;
+  display: flex;
+}
+
+.label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.option-item {
+  flex: 0 0 auto;
+  padding: 20rpx 30rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 50rpx;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+.option-item.selected {
+  background: linear-gradient(135deg, #6B9AFF 0%, #5A8FFF 100%);
+  border-color: #6B9AFF;
+  color: white;
+}
+
+.option-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.option-item.selected .option-text {
+  color: white;
+  font-weight: bold;
+}
+
+.start-button-container {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.start-button {
+  width: 80%;
+  height: 100rpx;
+  background: linear-gradient(135deg, #6B9AFF 0%, #5A8FFF 100%);
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+  border: none;
+  box-shadow: 0 8rpx 30rpx rgba(8, 150, 254, 0.4);
+  transition: all 0.3s ease;
+}
+
+.start-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 15rpx rgba(8, 150, 254, 0.4);
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .options {
+    justify-content: space-between;
+  }
+  
+  .option-item {
+    flex: 0 0 calc(50% - 10rpx);
+    text-align: center;
+  }
+}
+
+@media (max-width: 500rpx) {
+  .option-item {
+    flex: 0 0 100%;
+  }
+}

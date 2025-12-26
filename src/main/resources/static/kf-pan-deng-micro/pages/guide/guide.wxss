@@ -1,0 +1,28 @@
+.img-splash {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 外层组件的宽度可设置成100%或具体数值 */
+.adContainer {
+  width: 100%;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+}
+button{
+  z-index: 100;
+  position: absolute;
+  margin-top: 486rpx;
+  margin-left: 270rpx;
+}
+.backFirst{
+  background-color: white;
+  z-index: 100;
+  position: absolute;
+  margin-top: 200rpx;
+  margin-left: 600rpx;
+  color: blue;
+  border-radius: 10%;
+  padding: 10rpx;
+}

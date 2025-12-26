@@ -1,0 +1,47 @@
+/* 列表开始 */
+.container-items {
+    padding: 10px;
+}
+
+.container-items .item {
+    background-color: #fff;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    /* box-shadow: 3px 3px 5px #c1c1c1; */
+    font-size: 12px;
+}
+
+.container-items .item .container-bar {
+    align-items: center;
+}
+
+.container-items .item .container-bar .img-show {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.container-items .item .container-bar .title {
+    line-height: 40px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+}
+
+
+.container-guide-detail {
+    padding: 10px 0 0 0;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.container-guide-detail .arrow-right {
+    width: 6px;
+    min-width: 6px;
+    height: 10px;
+    justify-self: flex-end;
+}

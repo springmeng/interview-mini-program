@@ -1,0 +1,111 @@
+.page {
+  position: relative;
+  min-height: 100%;
+}
+
+
+
+.container-paper-out {
+  padding: 10px;
+}
+
+.container-paper {
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  background-color: #fff;
+  padding: 10px;
+}
+
+.container-my-info {
+  align-items: flex-end;
+}
+
+.container-my-info .avatarUrl {
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+  min-height: 65px;
+  border-radius: 50%;
+}
+
+.container-my-info .nickName {
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.container-my-info .timeConsumed,
+.container-my-info .examCount {
+  color: #6B9AFF;
+}
+.scoreInfo{
+  margin-left: 36%;
+    height: 200rpx;
+    width: 200rpx;
+    border-radius: 50%;
+    box-shadow: #CCC 12rpx 10rpx 2rpx -6rpx;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+.score{
+  color: #FF512A;
+  font-weight: bold;
+  font-size: 58rpx;
+  margin: 25% auto;
+}
+.scoreLabel{
+  color: #FF512A;
+  margin: -22% auto;
+}
+.container-row{
+  padding:30rpx 0rpx;
+}
+.infos{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+.ztqk{
+  font-size: 16px;
+  font-weight: bold;
+}
+.zt{
+  margin-top: 16rpx;
+}
+.infoLabel{
+  color: #EEEDEB;
+}
+.sjLable{
+color:#6B9AFF ;
+font-size: 12px;
+text-align: center;
+}
+.rightColor{
+  color: #FF512A;
+}
+.errorColor{
+  color: #00BEA9;
+}
+.countFont{
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+button{
+  margin-bottom: 10px;
+  height: 86rpx;
+}
+
+.contion{
+  background-color: #6B9AFF;
+  color: white;
+}
+.refresh{
+  background-color: #B6B6B6;
+  color: #FF512A;
+}
+.fx{
+  background-color: #00BEA9;
+  color: white;
+}

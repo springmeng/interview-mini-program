@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.ShijuanMapper">
+
+    <resultMap type="Shijuan" id="ShijuanResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="userId"    />
+        <result property="name"    column="name"    />
+        <result property="language"    column="language"    />
+        <result property="optionType"    column="optionType"    />
+        <result property="generateType"    column="generateType"    />
+        <result property="grade"    column="grade"    />
+        <result property="count"    column="count"    />
+        <result property="totalScore"    column="totalScore"    />
+        <result property="rightCount"    column="rightCount"    />
+        <result property="errorCount"    column="errorCount"    />
+        <result property="ztTime"    column="ztTime"    />
+        <result property="flag"    column="flag"    />
+        <result property="selectIndex"    column="selectIndex"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectShijuanVo">
+        select id, userId, name, language, optionType, generateType, grade, count, totalScore, rightCount, errorCount, ztTime, flag, selectIndex, del_flag, create_by, create_time, update_by, update_time, remark from b_shijuan
+    </sql>
+
+    <select id="selectShijuanList" parameterType="Shijuan" resultMap="ShijuanResult">
+        <include refid="selectShijuanVo"/>
+        <where>
+            <if test="id != null "> and id = #{id}</if>
+            <if test="userId != null "> and userId = #{userId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="language != null  and language != ''"> and language = #{language}</if>
+            <if test="optionType != null  and optionType != ''"> and optionType = #{optionType}</if>
+            <if test="generateType != null  and generateType != ''"> and generateType = #{generateType}</if>
+            <if test="grade != null  and grade != ''"> and grade = #{grade}</if>
+        </where>
+    </select>
+
+    <select id="selectShijuanById" parameterType="Long" resultMap="ShijuanResult">
+        <include refid="selectShijuanVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertShijuan" parameterType="Shijuan" useGeneratedKeys="true" keyProperty="id">
+        insert into b_shijuan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">userId,</if>
+            <if test="name != null">name,</if>
+            <if test="language != null">language,</if>
+            <if test="optionType != null">optionType,</if>
+            <if test="generateType != null">generateType,</if>
+            <if test="grade != null">grade,</if>
+            <if test="count != null">count,</if>
+            <if test="totalScore != null">totalScore,</if>
+            <if test="rightCount != null">rightCount,</if>
+            <if test="errorCount != null">errorCount,</if>
+            <if test="ztTime != null">ztTime,</if>
+            <if test="flag != null">flag,</if>
+            <if test="selectIndex != null">selectIndex,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="name != null">#{name},</if>
+            <if test="language != null">#{language},</if>
+            <if test="optionType != null">#{optionType},</if>
+            <if test="generateType != null">#{generateType},</if>
+            <if test="grade != null">#{grade},</if>
+            <if test="count != null">#{count},</if>
+            <if test="totalScore != null">#{totalScore},</if>
+            <if test="rightCount != null">#{rightCount},</if>
+            <if test="errorCount != null">#{errorCount},</if>
+            <if test="ztTime != null">#{ztTime},</if>
+            <if test="flag != null">#{flag},</if>
+            <if test="selectIndex != null">#{selectIndex},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateShijuan" parameterType="Shijuan">
+        update b_shijuan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">userId = #{userId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="language != null">language = #{language},</if>
+            <if test="optionType != null">optionType = #{optionType},</if>
+            <if test="generateType != null">generateType = #{generateType},</if>
+            <if test="grade != null">grade = #{grade},</if>
+            <if test="count != null">count = #{count},</if>
+            <if test="totalScore != null">totalScore = #{totalScore},</if>
+            <if test="rightCount != null">rightCount = #{rightCount},</if>
+            <if test="errorCount != null">errorCount = #{errorCount},</if>
+            <if test="ztTime != null">ztTime = #{ztTime},</if>
+            <if test="flag != null">flag = #{flag},</if>
+            <if test="selectIndex != null">selectIndex = #{selectIndex},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteShijuanById" parameterType="Long">
+        delete from b_shijuan where id = #{id}
+    </delete>
+
+    <delete id="deleteShijuanByIds" parameterType="String">
+        delete from b_shijuan where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

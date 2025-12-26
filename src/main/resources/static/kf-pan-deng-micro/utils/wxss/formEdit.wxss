@@ -1,0 +1,115 @@
+page {
+  background-color: #fff;
+}
+
+.container {
+  height: 100%;
+  align-items: center;
+  background: #fff;
+  color: #474948;
+}
+
+/* 中间内容 */
+.container-content {
+  flex-grow: 1;
+  width: 92%;
+  justify-content: flex-start;
+  height: 100%;
+  white-space: nowrap;
+  flex-grow: 0.3;
+  height: auto;
+}
+
+.container-title {
+  padding: 15px 15px 20px 15px;
+  background: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #f4f4f4;
+  margin-top: 50px;
+}
+
+/* 表单项 */
+.container-form-item {
+  margin-top: 1px;
+  background: #fff;
+  height: 45px;
+  min-height: 45px;
+  align-items: center;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.container-with-textarea {
+  height: 120px;
+  min-height: 120px;
+  align-items: flex-start;
+  padding: 10px 0;
+}
+
+.container-with-textarea .left-inputcount {
+  align-self: flex-end;
+}
+
+.container-form-item .title {
+  min-width: 28px;
+}
+
+.container-form-item .radio-group {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 10px;
+}
+
+.container-form-item .radio-group radio {
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.container-form-item .input {
+  flex-grow: 1;
+  padding: 10px;
+}
+
+.container-form-item .textarea {
+  flex-grow: 1;
+  padding: 4px 10px;
+  height: 100px;
+  width: auto;
+  border: 1px solid #ccc;
+  margin-left: 20rpx;
+}
+
+.container-name .left-inputcount {
+  justify-self: flex-end;
+  font-size: 12px;
+}
+
+.container-form-item .arrow-right {
+  width: 8px;
+  height: 13px;
+  justify-self: flex-end;
+}
+
+/* 单选组 */
+.container-form-item .radio-group {
+  margin-left: 10px;
+}
+
+.container-form-item .radio-group .radio {
+  margin-right: 15px;
+}
+
+.container-form-imgs {
+  align-items: flex-start;
+  height: 120px;
+  border-bottom: none;
+  padding: 10px 0;
+  min-height: 120px;
+}

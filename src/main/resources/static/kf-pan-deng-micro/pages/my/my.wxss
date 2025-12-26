@@ -1,0 +1,588 @@
+/* 用户信息区域 */
+.user-info-section {
+    background: linear-gradient(135deg, #6B9AFF 0%, #5A8FFF 100%);
+    padding: 60rpx 40rpx 40rpx;
+    margin-bottom: 30rpx;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 添加装饰性背景元素 */
+.user-info-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200rpx;
+    height: 200rpx;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.user-info-section::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 150rpx;
+    height: 150rpx;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.synchronizeInfo {
+    margin: 60rpx auto;
+    line-height: 60rpx;
+    width: 60%;
+    font-size: 32rpx;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
+
+/* 用户头像和信息 */
+.user-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40rpx;
+    position: relative;
+    z-index: 2;
+}
+
+.avatar-container {
+    position: relative;
+    margin-right: 30rpx;
+    cursor: pointer;
+}
+
+/* 头像编辑提示 */
+.avatar-edit-hint {
+    position: absolute;
+    bottom: -8rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 20rpx;
+    padding: 4rpx 12rpx;
+    border-radius: 20rpx;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.avatar-container:active .avatar-edit-hint {
+    opacity: 1;
+}
+
+.avatarUrl {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    border: 4rpx solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* VIP用户头像光环效果 */
+.avatar-container:has(.vip-badge) .avatarUrl {
+    border: 4rpx solid rgba(255, 215, 0, 0.8);
+    box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15),
+                0 0 30rpx rgba(255, 215, 0, 0.4);
+    animation: vip-avatar-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes vip-avatar-glow {
+    0% {
+        box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15),
+                    0 0 30rpx rgba(255, 215, 0, 0.4);
+    }
+    100% {
+        box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.2),
+                    0 0 40rpx rgba(255, 215, 0, 0.6);
+    }
+}
+
+/* 兼容性方案 - 使用数据属性 */
+.avatar-container[data-vip="true"] .avatarUrl {
+    border: 4rpx solid rgba(255, 215, 0, 0.8);
+    box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15),
+                0 0 30rpx rgba(255, 215, 0, 0.4);
+    animation: vip-avatar-glow 3s ease-in-out infinite alternate;
+}
+
+/* 会员标签基础样式 */
+.member-badge {
+    position: absolute;
+    bottom: -10rpx;
+    right: -10rpx;
+    font-size: 20rpx;
+    font-weight: 600;
+    padding: 8rpx 16rpx;
+    border-radius: 20rpx;
+    min-width: 60rpx;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* VIP会员尊贵标签 */
+.vip-badge {
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+    border: 2rpx solid #FFD700;
+    color: #fff;
+    font-weight: 700;
+    padding: 10rpx 18rpx;
+    box-shadow: 0 6rpx 20rpx rgba(255, 215, 0, 0.4),
+                0 0 20rpx rgba(255, 215, 0, 0.3);
+    animation: vip-glow 2s ease-in-out infinite alternate;
+    position: relative;
+    overflow: hidden;
+}
+
+/* VIP标签发光动画 */
+@keyframes vip-glow {
+    0% {
+        box-shadow: 0 6rpx 20rpx rgba(255, 215, 0, 0.4),
+                    0 0 20rpx rgba(255, 215, 0, 0.3);
+    }
+    100% {
+        box-shadow: 0 8rpx 25rpx rgba(255, 215, 0, 0.6),
+                    0 0 30rpx rgba(255, 215, 0, 0.5);
+    }
+}
+
+/* VIP标签闪光效果 */
+.vip-badge::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+    );
+    animation: vip-shine 3s infinite;
+    z-index: 1;
+}
+
+@keyframes vip-shine {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+/* 皇冠图标 */
+.crown-icon {
+    font-size: 24rpx;
+    margin-right: 6rpx;
+    z-index: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    filter: drop-shadow(0 1rpx 2rpx rgba(0, 0, 0, 0.3));
+}
+
+.badge-text {
+    z-index: 2;
+    position: relative;
+    text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 普通会员标签 */
+.normal-badge {
+    background: rgba(255, 255, 255, 0.95);
+    color: #6B9AFF;
+    border: 2rpx solid #6B9AFF;
+    font-weight: 600;
+}
+
+.normal-badge .badge-text {
+    color: #6B9AFF;
+}
+
+.user-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.nickName {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12rpx;
+    text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.user-desc {
+    font-size: 26rpx;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+}
+
+/* VIP用户描述特殊样式 */
+.vip-desc {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 500;
+    text-shadow: 0 2rpx 8rpx rgba(255, 215, 0, 0.3);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 215, 0, 0.9));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: vip-text-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes vip-text-glow {
+    0% {
+        filter: drop-shadow(0 0 5rpx rgba(255, 215, 0, 0.3));
+    }
+    100% {
+        filter: drop-shadow(0 0 10rpx rgba(255, 215, 0, 0.6));
+    }
+}
+
+/* 统计数据容器 */
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20rpx;
+    position: relative;
+    z-index: 2;
+    
+    background: white;
+    border-radius: 24rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin: 0 30rpx 30rpx;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10rpx);
+    border: 1rpx solid rgba(255, 255, 255, 0.2);
+    border-radius: 20rpx;
+    padding: 30rpx 20rpx;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.stat-card:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-icon {
+    width: 66rpx;
+    height: 66rpx;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16rpx;
+}
+ 
+
+.stat-icon .icon {
+    width: 58rpx;
+    height: 58rpx;
+    /* filter: brightness(0) saturate(100%) invert(49%) sepia(89%) saturate(1340%) hue-rotate(205deg) brightness(104%) contrast(101%); */
+}
+.stat-icon .icon-collect {
+  width: 98rpx;
+  height: 98rpx;
+  /* filter: brightness(0) saturate(100%) invert(49%) sepia(89%) saturate(1340%) hue-rotate(205deg) brightness(104%) contrast(101%); */
+}
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-content .count {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 8rpx;
+    /* text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2); */
+}
+
+.stat-content .title {
+    font-size: 30rpx;
+    /* color: rgba(255, 255, 255, 0.9); */
+    color: #000;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* 功能区域 */
+.function-section {
+    padding: 0 30rpx 30rpx;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 24rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.feature-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 会员升级特殊样式 */
+.vip-card {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.vip-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 100rpx;
+    height: 100rpx;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.vip-card .feature-title {
+    color: white !important;
+    font-weight: 700;
+}
+
+.vip-card .feature-desc {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.vip-icon {
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.vip-icon .icon-left {
+    filter: brightness(0) saturate(100%) invert(60%) sepia(86%) saturate(4148%) hue-rotate(10deg) brightness(101%) contrast(101%) !important;
+}
+
+/* 功能项目 */
+.feature-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32rpx;
+    border: none;
+    background: transparent;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    text-align: left;
+}
+
+.feature-item::after {
+    border: none;
+}
+
+.feature-item:not(:last-child) {
+    border-bottom: 1rpx solid #f5f5f5;
+}
+
+.feature-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.feature-icon {
+    width: 80rpx;
+    height: 80rpx;
+    background: #f8f9ff;
+    border-radius: 20rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 24rpx;
+    transition: all 0.3s ease;
+}
+
+.feature-icon .icon-left {
+    width: 40rpx;
+    height: 40rpx;
+    /* filter: brightness(0) saturate(100%) invert(49%) sepia(89%) saturate(1340%) hue-rotate(205deg) brightness(104%) contrast(101%); */
+}
+
+.feature-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: left;
+}
+
+.feature-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #4A5568;
+    margin-bottom: 4rpx;
+    text-align: left;
+}
+
+.feature-desc {
+    font-size: 24rpx;
+    color: #718096;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.arrow-right {
+    width: 32rpx;
+    height: 32rpx;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+}
+
+.feature-item:active .arrow-right {
+    opacity: 0.8;
+    transform: translateX(4rpx);
+}
+
+.feature-item:active .feature-icon {
+    background: #e6f0ff;
+    transform: scale(1.05);
+}
+
+/*条形条目*/
+.container-row-item {
+    padding: 12px 10px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    height: 45px;
+}
+
+.container-row-item .icon-left {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.container-row-item .arrow-right {
+    width: 16px;
+    height: 16px;
+}
+
+/* 页面整体优化 */
+page {
+    background-color: #F8FBFF;
+}
+
+.container-column {
+    background-color: transparent;
+}
+
+/* 底部安全区域 */
+.function-section::after {
+    content: '';
+    display: block;
+    height: 40rpx;
+}
+
+/* 退出登录按钮样式 */
+.logout-item {
+    border: none;
+}
+
+.logout-icon {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+}
+
+.logout-text {
+    font-size: 28rpx;
+    color: white;
+    font-weight: bold;
+}
+
+.logout-title {
+    font-weight: 600;
+}
+
+.logout-item:active {
+    background-color: rgba(255, 71, 87, 0.05);
+}
+
+/* 响应式优化 */
+@media screen and (max-width: 375px) {
+    .stats-container {
+        gap: 16rpx;
+    }
+    
+    .stat-card {
+        padding: 24rpx 16rpx;
+    }
+    
+    .stat-content .count {
+        font-size: 32rpx;
+    }
+    
+    .feature-item {
+        padding: 28rpx;
+    }
+    
+    .feature-icon {
+        width: 72rpx;
+        height: 72rpx;
+    }
+    
+    .feature-icon .icon-left {
+        width: 36rpx;
+        height: 36rpx;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    .feature-card {
+        background: #1a1a1a;
+        border: 1rpx solid #333;
+    }
+    
+    .feature-title {
+        color: #fff !important;
+    }
+    
+    .feature-desc {
+        color: #ccc !important;
+    }
+    
+    .feature-icon {
+        background: #333 !important;
+    }
+    
+    .feature-item:not(:last-child) {
+        border-bottom: 1rpx solid #333;
+    }
+}

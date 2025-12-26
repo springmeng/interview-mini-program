@@ -1,0 +1,16 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view wx:elif="{{error}}" class="error-container">
+    <text class="error-text">链接加载失败，使用默认链接</text>
+    <button class="retry-btn" bindtap="retry">重新加载</button>
+  </view>
+  
+  <!-- 正常显示 -->
+  <web-view wx:else src="{{projectUrl}}"></web-view>
+</view>

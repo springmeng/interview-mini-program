@@ -1,0 +1,33 @@
+<!--index.wxml-->
+<view class="container-column">
+    <image src="../../images/splash.png" class="img-splash"></image>
+    
+    <!-- 登录区域 -->
+    <view class="login-area" wx:if="{{!isLogin}}">
+        <view class="welcome-text">
+            <text class="app-title">面试刷题助手</text>
+            <text class="app-subtitle">专业的面试题库，助你求职成功</text>
+        </view>
+        <button class="userInfoBtn" bindtap="getUserProfile">
+            <text class="btn-text">微信登录</text>
+        </button>
+    </view>
+    
+    <!-- 已登录状态 -->
+    <view class="logged-area" wx:if="{{isLogin}}">
+        <view class="countdown-container">
+            <text class="countdown-text">{{stayTimeSecond}}s 后自动跳转</text>
+        </view>
+        <button class="close-btn" bindtap="clickColse">立即进入</button>
+    </view>
+    
+    <!-- 返回首页按钮 -->
+    <view class="backFirst" bindtap="clickBack">暂不登录</view>
+    
+    <!-- 广告容器 -->
+    <view class="adContainer">
+        <ad unit-id="adunit-39f57271fb940970" ad-intervals="30" bindload="adLoad" binderror="adError"
+            bindclose="adClose">
+        </ad>
+    </view>
+</view>

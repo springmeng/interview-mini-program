@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.TimusMapper">
+
+    <resultMap type="Timus" id="TimusResult">
+        <result property="id"    column="id"    />
+        <result property="languageType"    column="languageType"    />
+        <result property="difficultType"    column="difficultType"    />
+        <result property="tmType"    column="tmType"    />
+        <result property="name"    column="name"    />
+        <result property="optionA"    column="optionA"    />
+        <result property="optionB"    column="optionB"    />
+        <result property="optionC"    column="optionC"    />
+        <result property="optionD"    column="optionD"    />
+        <result property="answerA"    column="answerA"    />
+        <result property="answerB"    column="answerB"    />
+        <result property="answerC"    column="answerC"    />
+        <result property="answerD"    column="answerD"    />
+        <result property="analysis"    column="analysis"    />
+        <result property="remark"    column="remark"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectTimusVo">
+        select id, languageType, difficultType, tmType, name, optionA, optionB, optionC, optionD, answerA, answerB, answerC, answerD, analysis, remark,create_time from b_timus
+    </sql>
+
+    <select id="selectTimusList" parameterType="Timus" resultMap="TimusResult">
+        <include refid="selectTimusVo"/>
+        <where>
+            <if test="languageType != null  and languageType != ''"> and languageType = #{languageType}</if>
+            <if test="difficultType != null  and difficultType != ''"> and difficultType = #{difficultType}</if>
+            <if test="tmType != null  and tmType != ''"> and tmType = #{tmType}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <select id="selectSjTmList" parameterType="Timus" resultType="com.example.demo.domain.Timus">
+        <include refid="selectTimusVo"/>
+        <where>
+            <if test="languageType != null  and languageType != ''"> and languageType = #{languageType}</if>
+            <if test="difficultType != null  and difficultType != ''"> and difficultType = #{difficultType}</if>
+            <if test="tmType != null  and tmType != ''"> and tmType = #{tmType}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+        </where>
+        order by rand() limit #{params.count}
+    </select>
+
+    <select id="selectTimusById" parameterType="String" resultMap="TimusResult">
+        <include refid="selectTimusVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTimus" parameterType="Timus">
+        insert into b_timus
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="languageType != null">languageType,</if>
+            <if test="difficultType != null">difficultType,</if>
+            <if test="tmType != null">tmType,</if>
+            <if test="name != null">name,</if>
+            <if test="optionA != null">optionA,</if>
+            <if test="optionB != null">optionB,</if>
+            <if test="optionC != null">optionC,</if>
+            <if test="optionD != null">optionD,</if>
+            <if test="answerA != null">answerA,</if>
+            <if test="answerB != null">answerB,</if>
+            <if test="answerC != null">answerC,</if>
+            <if test="answerD != null">answerD,</if>
+            <if test="analysis != null">analysis,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="languageType != null">#{languageType},</if>
+            <if test="difficultType != null">#{difficultType},</if>
+            <if test="tmType != null">#{tmType},</if>
+            <if test="name != null">#{name},</if>
+            <if test="optionA != null">#{optionA},</if>
+            <if test="optionB != null">#{optionB},</if>
+            <if test="optionC != null">#{optionC},</if>
+            <if test="optionD != null">#{optionD},</if>
+            <if test="answerA != null">#{answerA},</if>
+            <if test="answerB != null">#{answerB},</if>
+            <if test="answerC != null">#{answerC},</if>
+            <if test="answerD != null">#{answerD},</if>
+            <if test="analysis != null">#{analysis},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTimus" parameterType="Timus">
+        update b_timus
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="languageType != null">languageType = #{languageType},</if>
+            <if test="difficultType != null">difficultType = #{difficultType},</if>
+            <if test="tmType != null">tmType = #{tmType},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="optionA != null">optionA = #{optionA},</if>
+            <if test="optionB != null">optionB = #{optionB},</if>
+            <if test="optionC != null">optionC = #{optionC},</if>
+            <if test="optionD != null">optionD = #{optionD},</if>
+            <if test="answerA != null">answerA = #{answerA},</if>
+            <if test="answerB != null">answerB = #{answerB},</if>
+            <if test="answerC != null">answerC = #{answerC},</if>
+            <if test="answerD != null">answerD = #{answerD},</if>
+            <if test="analysis != null">analysis = #{analysis},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTimusById" parameterType="String">
+        delete from b_timus where id = #{id}
+    </delete>
+
+    <delete id="deleteTimusByIds" parameterType="String">
+        delete from b_timus where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

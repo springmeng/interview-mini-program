@@ -1,0 +1,76 @@
+/* 列表开始 */
+.container-items {
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.container-items .item {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  /* box-shadow: 3px 3px 5px #c1c1c1; */
+  font-size: 12px;
+}
+
+.container-items .item.container-img {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+
+}
+
+.container-items .item .container-img .img-show {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  min-height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
+  align-items: center;
+}
+
+.container-items .item .container-img .title {
+  line-height: 30px;
+}
+
+.container-items .item .container-detail .title {
+  color: #464646;
+}
+
+.container-items .item .container-detail .container-first-field {
+  margin-top: 10px;
+  align-items: center;
+}
+
+.container-items .item .container-detail .container-first-field .content {
+  font-size: 22px;
+  /* font-weight: bold; */
+  margin-top: 5px;
+}
+
+.container-items .item .container-detail .detail-item {
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f4f4f4;
+
+}
+
+.container-items .item .container-detail .detail-item .title {
+  color: #959595;
+  margin-right: 5px;
+  width: 50px;
+}
+
+.container-guide-detail {
+  padding: 10px 0 0 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.container-guide-detail .arrow-right {
+  width: 6px;
+  min-width: 6px;
+  height: 10px;
+  justify-self: flex-end;
+}

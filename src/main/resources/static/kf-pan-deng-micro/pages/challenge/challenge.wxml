@@ -1,0 +1,93 @@
+<!--challenge.wxml-->
+<view class="container">
+  <view class="header">
+    <image class="trophy-icon" src="/images/jiangbei.png"></image>
+    <text class="title">刷题挑战</text> 
+    <image class="trophy-icon" src="/images/jiangbei.png"></image>
+  </view>
+
+  <!-- 挑战方向 -->
+  <view class="section">
+    <view class="section-title">
+      <image src="../../images/开始挑战.png"  style="width: 38rpx;height: 38rpx;margin-right: 10rpx;"></image>
+      <text class="label"  >挑战方向：</text>
+    </view>
+    <view class="options">
+      <block wx:for="{{sj.language.dataList}}" wx:key="index">
+        <view class="option-item {{sj.language.lastSelectedIndex == index ? 'selected' : ''}}" 
+              catchtap="onRadioItemClick" data-item="language" data-value="{{index}}">
+          <text class="option-text">{{item.dictLabel}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 挑战题数 -->
+  <view class="section">
+    <view class="section-title">
+      <image src="../../images/挑战题数.png"  style="width: 38rpx;height: 38rpx;margin-right: 10rpx;"></image>
+      <text class="label">挑战题数：</text>
+    </view>
+    <view class="options">
+      <block wx:for="{{sj.count.dataList}}" wx:key="index">
+        <view class="option-item {{sj.count.lastSelectedIndex == index ? 'selected' : ''}}" 
+              catchtap="onRadioItemClick" data-item="count" data-value="{{index}}">
+          <text class="option-text">{{item.dictLabel}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 难度选择 -->
+  <view class="section">
+    <view class="section-title">
+      <image src="../../images/难度.png"  style="width: 38rpx;height: 38rpx;margin-right: 10rpx;"></image>
+      <text class="label">难度选择：</text>
+    </view>
+    <view class="options">
+      <block wx:for="{{sj.difficulty.dataList}}" wx:key="index">
+        <view class="option-item {{sj.difficulty.lastSelectedIndex == index ? 'selected' : ''}}" 
+              catchtap="onRadioItemClick" data-item="difficulty" data-value="{{index}}">
+          <text class="option-text">{{item.dictLabel}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 题目类型 -->
+  <view class="section">
+    <view class="section-title">
+      <image src="../../images/类型.png"  style="width: 38rpx;height: 38rpx;margin-right: 10rpx;"></image>
+      <text class="label">题目类型：</text>
+    </view>
+    <view class="options">
+      <block wx:for="{{sj.timuType.dataList}}" wx:key="index">
+        <view class="option-item {{sj.timuType.lastSelectedIndex == index ? 'selected' : ''}}" 
+              catchtap="onRadioItemClick" data-item="timuType" data-value="{{index}}">
+          <text class="option-text">{{item.dictLabel}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 其他选项 -->
+  <view class="section">
+    <view class="section-title">
+      <image src="../../images/其他.png"  style="width: 38rpx;height: 38rpx;margin-right: 10rpx;"></image>
+      <text class="label">其他选项：</text>
+    </view>
+    <view class="options">
+      <block wx:for="{{sj.generateType.dataList}}" wx:key="index">
+        <view class="option-item {{sj.generateType.lastSelectedIndex == index ? 'selected' : ''}}" 
+              catchtap="onRadioItemClick" data-item="generateType" data-value="{{index}}">
+          <text class="option-text">{{item.dictLabel}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 开始挑战按钮 -->
+  <view class="start-button-container">
+    <button class="start-button" catchtap="startChallenge">开始挑战</button>
+  </view>
+</view>

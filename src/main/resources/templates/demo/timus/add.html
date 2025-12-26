@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('新增题库')" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-timus-add">
+            <div class="form-group">
+                <label class="col-sm-3 control-label">语言类型：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box" th:each="dict : ${@dict.getType('language_type')}">
+                        <input type="radio" th:id="${'languageType_' + dict.dictCode}" name="languageType" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                        <label th:for="${'languageType_' + dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">难度等级：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box" th:each="dict : ${@dict.getType('difficulty_type')}">
+                        <input type="radio" th:id="${'difficultType_' + dict.dictCode}" name="difficultType" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                        <label th:for="${'difficultType_' + dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">题目类型：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box" th:each="dict : ${@dict.getType('timu_type')}">
+                        <input type="radio" th:id="${'tmType_' + dict.dictCode}" name="tmType" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                        <label th:for="${'tmType_' + dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">题目：</label>
+                <div class="col-sm-8">
+                    <input name="name" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">选项A：</label>
+                <div class="col-sm-6">
+                    <input name="optionA" class="form-control" type="text">
+                </div>
+                <div class="col-sm-2" th:with="type=${@dict.getType('b_answer')}">
+                    <label th:each="dict : ${type}" class="check-box">
+                        <input name="answerA" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">选项B：</label>
+                <div class="col-sm-6">
+                    <input name="optionB" class="form-control" type="text">
+                </div>
+                <div class="col-sm-2" th:with="type=${@dict.getType('b_answer')}">
+                    <label th:each="dict : ${type}" class="check-box">
+                        <input name="answerB" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">选项C：</label>
+                <div class="col-sm-6">
+                    <input name="optionC" class="form-control" type="text">
+                </div>
+                <div class="col-sm-2" th:with="type=${@dict.getType('b_answer')}">
+                    <label th:each="dict : ${type}" class="check-box">
+                        <input name="answerC" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">选项D：</label>
+                <div class="col-sm-6">
+                    <input name="optionD" class="form-control" type="text">
+                </div>
+                <div class="col-sm-2" th:with="type=${@dict.getType('b_answer')}">
+                    <label th:each="dict : ${type}" class="check-box">
+                        <input name="answerD" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">
+                    </label>
+                </div>
+            </div>
+<!--            <div class="form-group">-->
+<!--                <label class="col-sm-1 control-label">答案A：</label>-->
+<!--                <div class="col-sm-1" th:with="type=${@dict.getType('b_answer')}">-->
+<!--                    <label th:each="dict : ${type}" class="check-box">-->
+<!--                        <input name="answerA" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">-->
+<!--                    </label>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="form-group">    -->
+<!--                <label class="col-sm-3 control-label">答案B：</label>-->
+<!--                <div class="col-sm-8" th:with="type=${@dict.getType('b_answer')}">-->
+<!--                    <label th:each="dict : ${type}" class="check-box">-->
+<!--                        <input name="answerB" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">-->
+<!--                    </label>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="form-group">    -->
+<!--                <label class="col-sm-3 control-label">答案C：</label>-->
+<!--                <div class="col-sm-8" th:with="type=${@dict.getType('b_answer')}">-->
+<!--                    <label th:each="dict : ${type}" class="check-box">-->
+<!--                        <input name="answerC" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">-->
+<!--                    </label>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="form-group">    -->
+<!--                <label class="col-sm-3 control-label">答案D：</label>-->
+<!--                <div class="col-sm-8" th:with="type=${@dict.getType('b_answer')}">-->
+<!--                    <label th:each="dict : ${type}" class="check-box">-->
+<!--                        <input name="answerD" type="checkbox" th:value="${dict.dictValue}" th:text="${dict.dictLabel}">-->
+<!--                    </label>-->
+<!--                </div>-->
+<!--            </div>-->
+            <div class="form-group">
+                <label class="col-sm-3 control-label">答案分析：</label>
+                <div class="col-sm-8">
+                    <textarea name="analysis" class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">备注：</label>
+                <div class="col-sm-8">
+                    <textarea name="remark" class="form-control"></textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var prefix = ctx + "demo/timus"
+        $("#form-timus-add").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/add", $('#form-timus-add').serialize());
+            }
+        }
+    </script>
+</body>
+</html>

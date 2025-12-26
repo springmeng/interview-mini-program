@@ -338,6 +338,103 @@ java -jar target/demo-0.0.1-SNAPSHOT.jar
 
 ### 小程序端
 
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="./images/screenshot-index.jpg" width="200px" alt="首页"/>
+        <br />
+        <b>首页</b>
+        <br />
+        <sub>展示刷题挑战入口</sub>
+      </td>
+      <td align="center">
+        <img src="./images/screenshot-companyinfo.jpg" width="200px" alt="大厂信息"/>
+        <br />
+        <b>大厂信息</b>
+        <br />
+        <sub>大厂面试信息</sub>
+      </td>
+      <td align="center">
+        <img src="./images/screenshot-question.jpg" width="200px" alt="面试题页面"/>
+        <br />
+        <b>面试题</b>
+        <br />
+        <sub>题目浏览列表</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="./images/screenshot-challenge.jpg" width="200px" alt="刷题挑战"/>
+        <br />
+        <b>刷题挑战</b>
+        <br />
+        <sub>选择题目数量和难度</sub>
+      </td>
+      <td align="center">
+        <img src="./images/screenshot-doexam.jpg" width="200px" alt="做题页面"/>
+        <br />
+        <b>做题页面</b>
+        <br />
+        <sub>在线答题</sub>
+      </td>
+      <td align="center">
+        <img src="./images/screenshot-score.jpg" width="200px" alt="成绩页面"/>
+        <br />
+        <b>成绩页面</b>
+        <br />
+        <sub>查看答题结果</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="./images/screenshot-freeproject.jpg" width="200px" alt="免费项目"/>
+        <br />
+        <b>免费项目</b>
+        <br />
+        <sub>免费学习资源</sub>
+      </td>
+      <td align="center">
+        <img src="./images/screenshot-vipproject.jpg" width="200px" alt="VIP项目"/>
+        <br />
+        <b>VIP项目</b>
+        <br />
+        <sub>VIP学习资源</sub>
+      </td>
+      <td align="center">
+        <img src="./images/screenshot-vipupgrade.jpg" width="200px" alt="开通VIP"/>
+        <br />
+        <b>开通VIP</b>
+        <br />
+        <sub>VIP会员升级</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="./images/screenshot-my.jpg" width="200px" alt="我的页面"/>
+        <br />
+        <b>我的页面</b>
+        <br />
+        <sub>个人信息管理</sub>
+      </td>
+      <td colspan="2"></td>
+    </tr>
+  </table>
+</div>
+
+
+
+### 管理后台
+
+- **题库管理**：题目增删改查、批量导入
+- **用户管理**：用户列表管理
+- **内容管理**：轮播图、公告管理
+- **试卷管理**：刷题挑战试卷管理
+- **配置管理**：TabBar链接配置
+
+
+### 小程序端
+
 - **首页**：展示轮播图、快速入口、推荐题目
 - **题库**：按语言、分类浏览题目
 - **刷题**：题目详情、代码展示、答案解析
@@ -377,7 +474,7 @@ java -jar target/demo-0.0.1-SNAPSHOT.jar
 | pages/score/score | 我的成绩 |
 | pages/grade/grade | 等级系统 |
 | pages/coupon/coupon | 我的优惠券 |
-| pages/vipUpgrade/vipUpgrade | VIP升级（开发中） |
+| pages/vipUpgrade/vipUpgrade | VIP升级 |
 | pages/feedback/feedback | 问题反馈 |
 | pages/myFeedback/myFeedback | 我的反馈 |
 | pages/freeProject/freeProject | 免费项目 |
